@@ -38,6 +38,25 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
     Optional<Pedido> buscarPorCodigoConLineas(@Param("codigo") String codigo);
 
     /**
+     * Los pedidos pagados de un cliente cuya noche todavía no ha terminado.
+     *
+     * <p>Es lo que se le manda por correo cuando el panel le envía una alerta:
+     * las entradas que aún le sirven para entrar. Las de noches pasadas no se
+     * reenvían, porque ya no abren ninguna puerta.
+     */
+    @Query("""
+            select p from Pedido p
+            join fetch p.evento ev
+            join fetch ev.sala
+            where p.cliente.id = :clienteId and p.estado = :pagado and ev.terminaA > :ahora
+            order by ev.puertasA asc
+            """)
+    List<Pedido> buscarPagadosVigentesDe(
+            @Param("clienteId") Long clienteId,
+            @Param("pagado") EstadoDePedido pagado,
+            @Param("ahora") Instant ahora);
+
+    /**
      * El pedido que se va a cobrar, <b>bloqueado</b>.
      *
      * <p>Sin el bloqueo, dos pulsaciones del botón de pagar casi a la vez —o dos

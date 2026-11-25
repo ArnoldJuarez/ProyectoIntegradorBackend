@@ -80,6 +80,33 @@
 			<version>1.80</version>
 		</dependency>
 
+		<!--
+			Correo saliente (SMTP). Con el las entradas compradas se le mandan al
+			cliente desde el panel. El servidor y la cuenta se configuran en
+			application.yml / application-local.yml; sin cuenta, el envio responde
+			503 diciendo que falta configurarlo.
+		-->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
+
+		<!--
+			ZXing: dibuja el QR de cada entrada como PNG para incrustarlo en el
+			correo. En la web el QR lo pinta el navegador (libreria qrcode), pero un
+			correo no ejecuta JavaScript: la imagen tiene que viajar hecha.
+		-->
+		<dependency>
+			<groupId>com.google.zxing</groupId>
+			<artifactId>core</artifactId>
+			<version>3.5.3</version>
+		</dependency>
+		<dependency>
+			<groupId>com.google.zxing</groupId>
+			<artifactId>javase</artifactId>
+			<version>3.5.3</version>
+		</dependency>
+
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>

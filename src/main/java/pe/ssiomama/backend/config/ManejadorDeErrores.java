@@ -10,6 +10,8 @@ import org.springframework.web.server.ResponseStatusException;
 import pe.ssiomama.backend.auth.PersonalRechazado;
 import pe.ssiomama.backend.caja.CajaRechazada;
 import pe.ssiomama.backend.clientes.CrmRechazado;
+import pe.ssiomama.backend.correo.CorreoNoDisponible;
+import pe.ssiomama.backend.correo.CorreoRechazado;
 import pe.ssiomama.backend.entradas.CompraRechazada;
 import pe.ssiomama.backend.eventos.EventoRechazado;
 import pe.ssiomama.backend.ia.AgenteSinDatos;
@@ -197,6 +199,24 @@ public class ManejadorDeErrores {
      */
     @ExceptionHandler(IaNoDisponible.class)
     public ResponseEntity<Problema> deIaNoDisponible(IaNoDisponible e) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(new Problema(e.getMessage()));
+    }
+
+    /** Un envío por correo que no procede: pedido sin pagar, cliente sin correo, nada válido que mandar. */
+    @ExceptionHandler(CorreoRechazado.class)
+    public ResponseEntity<Problema> deCorreoRechazado(CorreoRechazado e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new Problema(e.getMessage()));
+    }
+
+    /**
+     * El correo no está configurado o el servidor SMTP no responde. 503, como la
+     * IA: falla un servicio del que se depende, no este. El mensaje no lleva la
+     * cuenta ni la contraseña; la causa completa queda en el log del servidor.
+     */
+    @ExceptionHandler(CorreoNoDisponible.class)
+    public ResponseEntity<Problema> deCorreoNoDisponible(CorreoNoDisponible e) {
+        org.slf4j.LoggerFactory.getLogger(ManejadorDeErrores.class)
+                .warn("Correo no enviado: {}", e.getCause() == null ? e.getMessage() : e.getCause().toString());
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(new Problema(e.getMessage()));
     }
 

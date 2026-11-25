@@ -27,6 +27,29 @@ spring:
       max-file-size: 80MB
       max-request-size: 81MB
 
+  # Correo saliente: las entradas que se le mandan al cliente desde el panel.
+  # Por defecto, Gmail por SMTP con STARTTLS. La cuenta y su CONTRASENA DE
+  # APLICACION (no la clave normal de Gmail) van en application-local.yml o en
+  # variables de entorno, nunca aqui. Sin cuenta, el resto del sistema funciona
+  # igual y el boton de enviar dice que falta configurarlo.
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          # Que un SMTP lento no deje colgada la peticion del panel.
+          connectiontimeout: 10000
+          timeout: 15000
+          writetimeout: 15000
+
   flyway:
     enabled: true
     # La base ya existe con sus 43 tablas y con datos dentro. Sin esto, Flyway
@@ -104,6 +127,15 @@ ssiomama:
   # Donde se guardan los flyers subidos desde el panel. Fuera del codigo y fuera
   # de git: son datos, no fuentes.
   carpeta-portadas: ${CARPETA_PORTADAS:portadas}
+
+  # Los correos que se le mandan al cliente con sus entradas.
+  correo:
+    # Quien firma el correo. Por defecto, la misma cuenta que envia: Gmail
+    # reescribe el remitente si no coincide con la cuenta autenticada.
+    remitente: ${MAIL_FROM:${spring.mail.username}}
+    nombre-remitente: ${MAIL_FROM_NAME:Ssiomama}
+    # La web publica, para el enlace «ver mis entradas» del correo.
+    web-publica: ${WEB_PUBLICA:http://localhost:5173}
 
   # La capa de IA. Habla el formato compatible con OpenAI con un proveedor en
   # la nube: Groq por defecto; Gemini u OpenRouter se cambian con variables, sin
