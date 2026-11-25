@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!--
+		Monitor sintetico de Ssiomama con Selenium.
+
+		Es un proyecto aparte del backend a proposito: no se despliega con el
+		servidor, lo mira desde fuera como lo miraria un cliente con su navegador.
+		Si el backend se cae, el monitor tiene que seguir vivo para decirlo.
+
+		Se ejecuta con el Maven Wrapper del backend:
+		  ..\mvnw.cmd -f pom.xml compile exec:java
+		Ver README.md.
+	-->
+	<groupId>pe.ssiomama</groupId>
+	<artifactId>monitor</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>monitor</name>
+	<description>Monitorizacion sintetica de la web y el panel de Ssiomama con Selenium</description>
+
+	<properties>
+		<maven.compiler.release>21</maven.compiler.release>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!--
+			Selenium sigue de cerca a Chrome: una version vieja no sabe conseguir el
+			driver de un Chrome nuevo ("Unable to obtain: chromedriver"). Si vuelve
+			a pasar, subir esta version es el arreglo.
+		-->
+		<selenium.version>4.54.0</selenium.version>
+	</properties>
+
+	<dependencies>
+		<!--
+			Selenium WebDriver. Desde la 4.6 trae Selenium Manager, que encuentra el
+			Chrome instalado y consigue el chromedriver que le corresponde: no hay
+			que descargar ni actualizar drivers a mano.
+		-->
+		<dependency>
+			<groupId>org.seleniumhq.selenium</groupId>
+			<artifactId>selenium-java</artifactId>
+			<version>${selenium.version}</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>3.5.0</version>
+				<configuration>
+					<mainClass>pe.ssiomama.monitor.MonitorSsiomama</mainClass>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>
