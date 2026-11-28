@@ -13,7 +13,10 @@ spring:
   datasource:
     # Base `discoteca`: el esquema con los nombres en espanol que adopta Flyway
     # como V1, con los datos reales y los de muestra (ver datos/ y el README).
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:discoteca}
+    #
+    # En la nube (Neon) se pasa la URL entera en DB_URL, porque exige
+    # ?sslmode=require y eso no cabe en las piezas sueltas.
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:discoteca}}
     username: ${DB_USER:postgres}
     # Sin valor por defecto a proposito: si falta, falla al arrancar y lo dice.
     # Ponla en la variable de entorno DB_PASSWORD o en application-local.yml.
@@ -107,7 +110,8 @@ spring:
           time_zone: UTC
 
 server:
-  port: ${SERVER_PORT:8080}
+  # Render (y casi cualquier PaaS) dice en que puerto escuchar con PORT.
+  port: ${PORT:${SERVER_PORT:8080}}
 
 ssiomama:
   # Firma de los QR de las entradas. Tiene que ser EXACTAMENTE el mismo valor

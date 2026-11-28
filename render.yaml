@@ -1,0 +1,37 @@
+# Blueprint de Render: New > Blueprint > este repositorio.
+# Las variables con `sync: false` las pide Render en el formulario; los
+# secretos no van en git.
+services:
+  - type: web
+    name: ssiomama-api
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/publico/agenda
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      # jdbc:postgresql://<host-de-neon>/<base>?sslmode=require
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # Neon gratis admite pocas conexiones; con 5 sobra.
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE
+        value: "5"
+      - key: TICKET_SECRET
+        sync: false
+      - key: AUTH_SECRET
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      # HTTPS: la cookie de sesion va Secure.
+      - key: COOKIE_SEGURA
+        value: "true"
+      # La URL que te de Vercel, p. ej. https://ssiomama.vercel.app
+      - key: CORS_ORIGINS
+        sync: false
+      - key: WEB_PUBLICA
+        sync: false

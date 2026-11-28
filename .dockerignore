@@ -1,0 +1,8 @@
+target
+monitor
+datos
+portadas
+.idea
+.git
+.claude
+src/main/resources/application-local.yml
